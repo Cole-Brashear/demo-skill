@@ -1,3 +1,9 @@
+<p align="center">
+  <a href="media/demo-launch.mp4"><img src="media/demo-launch.gif" alt="Launch video: an inbox of identical grey pitches, then one that opens into a bright page for a pickle company, where typing a dish returns the right pickle and a first email" width="800"></a>
+  <br>
+  <a href="media/demo-launch.mp4">Watch with sound</a> · <a href="https://cole-brashear.github.io/demo-skill/example/">Try the page from the video</a>
+</p>
+
 # Demo
 
 A Claude skill that builds a small web page for one specific company, in that company's own look, with a working tool that fixes one problem they likely have.
@@ -13,6 +19,10 @@ Type `/demo` and a company name. Claude then:
 3. **Builds the first screen and stops.** You see it before anything else gets built.
 4. **Finishes the page** and checks it at laptop and phone size.
 5. **Helps you put it online and drafts the message.** You send it.
+
+## An example
+
+[Tangtown Pickles](https://cole-brashear.github.io/demo-skill/example/) is a made-up company hiring someone to call 30 restaurants a week. The demo takes a dish from a restaurant's menu and returns the pickle to pitch and a first email. The files are in [`example/`](example).
 
 ## Rules it follows
 
@@ -46,4 +56,4 @@ You're using a company's logo, colors and photos in a page made for them. Keep i
 
 ## License
 
-[MIT](LICENSE). Use it, change it, share it.
+[MIT](LICENSE). Use it, change it, share it. The two fonts in `example/assets/` have their own open license, included beside them.

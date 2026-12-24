@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Pickle pitch: a demo for Tangtown Pickles</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><span class="brand">Tangtown Pickles</span><span>Built by Maya Torres</span></header>
+<main>
+<section class="tool">
+  <div class="ask">
+    <h1>Type a dish. Get the pickle to pitch and a first email.</h1>
+    <form id="form">
+      <label for="dish">What’s on their menu?</label>
+      <div class="field"><input id="dish" type="text" autocomplete="off" placeholder="Fish tacos"><button>Go</button></div>
+      <p id="hint" role="status"></p>
+    </form>
+    <div class="tries" aria-label="Try an example">
+      <button type="button">Smash burger</button><button type="button">Fried chicken sandwich</button><button type="button">Cheese board</button>
+    </div>
+    <p class="note">Demo. The company, pickles and restaurants are made up.</p>
+  </div>
+  <div class="answer" id="answer">
+    <div class="jar" id="jar" aria-hidden="true"></div>
+    <article class="mail">
+      <h2 id="pick">Classic Dill Chips</h2>
+      <p class="why" id="why">Sharp and salty, to cut a rich beef patty.</p>
+      <p class="body" id="body">Hi! I saw the smash burger on your menu. Our Classic Dill Chips are sharp and salty, so they cut a rich beef patty. Can I drop off a free jar this week?</p>
+      <button type="button" id="copy">Copy the email</button>
+    </article>
+  </div>
+</section>
+<section class="why-this">
+  <h2>You’re hiring someone to call 30 restaurants a week.</h2>
+  <p>Every one of those calls starts with the same question: which pickle?</p>
+</section>
+<section class="close">
+  <h2>Let’s fill more menus.</h2>
+  <p>I’m Maya Torres, and I’d love to do this for your team. <a href="mailto:maya@example.com">maya@example.com</a></p>
+</section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
