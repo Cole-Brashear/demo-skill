@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Screenshot a demo at laptop and phone size: shot.py FOLDER [OUT]. Add --full for the whole page.
+"""Screenshot a demo at laptop, small-window and phone size: shot.py FOLDER [OUT]. Add --full for the whole page.
 Uses whichever Chrome, Edge, Brave or Chromium is installed. Standard library only."""
 import functools
 import http.server
@@ -12,7 +12,7 @@ import tempfile
 import threading
 import time
 
-SIZES = {"desktop": (1440, 900), "phone": (390, 844)}
+SIZES = {"desktop": (1440, 900), "small-window": (1100, 800), "phone": (390, 844)}
 NAMES = ["google-chrome", "google-chrome-stable", "chromium", "chromium-browser", "microsoft-edge", "brave-browser", "chrome", "msedge"]
 PATHS = [
     "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
@@ -46,7 +46,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
 
 def browser():
     found = [p for p in PATHS if os.path.exists(p)] + [p for p in map(shutil.which, NAMES) if p]
-    return found[0] if found else sys.exit("No Chrome, Edge, Brave or Chromium found. Open the page by hand at 1440x900 and 390x844.")
+    return found[0] if found else sys.exit("No Chrome, Edge, Brave or Chromium found. Open the page by hand at 1440x900, 1100x800 and 390x844.")
 
 
 def run(exe, url, size, extra, done):
