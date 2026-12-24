@@ -17,7 +17,7 @@ Type `/demo` and a company name. Claude then:
 1. **Asks what you want:** a job, a client or a first customer, and who will open the page.
 2. **Finds a real problem.** It reads the company's job posts, reviews, announcements and earnings calls, and brings back 2 or 3 ideas with the evidence. You pick one.
 3. **Builds the first screen and stops.** You see it before anything else gets built.
-4. **Finishes the page** and checks it at laptop and phone size.
+4. **Finishes the page** and checks it at laptop, small-window and phone size.
 5. **Helps you put it online and drafts the message.** You send it.
 
 ## An example

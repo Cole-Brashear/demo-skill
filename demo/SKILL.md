@@ -72,7 +72,7 @@ python3 <skill-dir>/scripts/check.py <folder>
 python3 <skill-dir>/scripts/shot.py <folder> --full
 ```
 
-Look at both screenshots. Open every link `check.py` lists and find the claim on that page. Then use the demo like the reader will: open it at 1440x900 and 390x844, click everything, and type something unexpected into the tool. Fix what's off and give the user the local file to try.
+Look at all three screenshots. The small window is where side-by-side layouts get squeezed. Open every link `check.py` lists and find the claim on that page. Then use the demo like the reader will: open it at 1440x900, 1100x800 and 390x844, click everything, and type something unexpected into the tool. Fix what's off and give the user the local file to try.
 
 ### 7. Send it
 
