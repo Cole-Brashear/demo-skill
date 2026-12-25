@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Screenshot a demo at laptop, small-window and phone size: shot.py FOLDER [OUT]. Add --full for the whole page.
+Also counts the words the page shows, results included. With --full, the phone picture comes in screen-size pieces.
 Uses whichever Chrome, Edge, Brave or Chromium is installed. Standard library only."""
+import concurrent.futures
 import functools
 import http.server
 import os
@@ -12,6 +14,7 @@ import tempfile
 import threading
 import time
 
+MAX_WORDS = 200
 SIZES = {"desktop": (1440, 900), "small-window": (1100, 800), "phone": (390, 844)}
 NAMES = ["google-chrome", "google-chrome-stable", "chromium", "chromium-browser", "microsoft-edge", "brave-browser", "chrome", "msedge"]
 PATHS = [
@@ -24,16 +27,16 @@ PATHS = [
     r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
 ]
 # Chrome won't open a window as narrow as a phone, so the page goes in a frame of the right size.
-FRAME = """<!DOCTYPE html><title>wait</title><style>body{margin:0;background:#888}iframe{border:0;display:block;width:%dpx;height:%dpx}</style>
-<iframe src="/index.html" onload="setTimeout(()=>{const d=this.contentDocument.documentElement;document.title='size '+d.scrollWidth+' '+d.scrollHeight},1500)"></iframe>"""
+FRAME = """<!DOCTYPE html><title>wait</title><style>body{margin:0;background:#888}iframe{border:0;display:block;width:%dpx;height:%dpx;margin-top:-%dpx}</style>
+<iframe src="/index.html" onload="setTimeout(()=>{const d=this.contentDocument.documentElement;document.title='size '+d.scrollWidth+' '+d.scrollHeight+' '+(d.querySelector('body').innerText.match(/[\\p{L}\\p{N}][^\\s]*/gu)||[]).length},1500)"></iframe>"""
 
 
 class Handler(http.server.SimpleHTTPRequestHandler):
     def do_GET(self):
-        m = re.match(r"/__frame-(\d+)-(\d+)$", self.path)
+        m = re.match(r"/__frame-(\d+)-(\d+)-(\d+)$", self.path)
         if not m:
             return super().do_GET()
-        body = (FRAME % (int(m[1]), int(m[2]))).encode()
+        body = (FRAME % (int(m[1]), int(m[2]), int(m[3]))).encode()
         self.send_response(200)
         self.send_header("Content-Type", "text/html; charset=utf-8")
         self.send_header("Content-Length", str(len(body)))
@@ -86,23 +89,39 @@ def main():
     exe = browser()
     server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Handler, directory=args[0]))
     threading.Thread(target=server.serve_forever, daemon=True).start()
-    bad = 0
-    for name, (w, h) in SIZES.items():
-        base = f"http://127.0.0.1:{server.server_port}/__frame-{w}-"
-        size = re.search(r"<title>size (\d+) (\d+)", run(exe, f"{base}{h}", (max(w, 500), h), ["--dump-dom"], lambda o: b"</html>" in o))
-        if size and int(size[1]) > w:
-            print(f"FIX   {name}: the page is {size[1]}px wide in a {w}px window, so it scrolls sideways")
-            bad = 1
-        if full and size:
-            h = min(int(size[2]), 8000)
+    base = f"http://127.0.0.1:{server.server_port}/__frame-"
+
+    def measure(size):
+        w, h = size
+        page = run(exe, f"{base}{w}-{h}-0", (max(w, 500), h), ["--dump-dom"], lambda o: b"</html>" in o)
+        found = re.search(r"<title>size (\d+) (\d+) (\d+)", page)
+        return [int(n) for n in found.groups()] if found else None
+
+    def shoot(job):
+        name, w, h, page_height, top = job
         path = os.path.join(out, name + ".png")
-        if os.path.exists(path):
-            os.remove(path)
-        run(exe, f"{base}{h}", (max(w, 500), h), [f"--screenshot={path}"], lambda o: os.path.exists(path) and os.path.getsize(path) > 0)
-        ok = os.path.exists(path)
-        print(path if ok else f"FIX   {name}: no screenshot, open it by hand at {w}x{h}")
-        bad = bad or not ok
-    sys.exit(1 if bad else 0)
+        run(exe, f"{base}{w}-{page_height}-{top}", (max(w, 500), h), [f"--screenshot={path}"], lambda o: os.path.exists(path) and os.path.getsize(path) > 0)
+        return path if os.path.exists(path) else f"FIX   {name}: no screenshot, open it by hand at {w}x{h}"
+
+    for old in os.listdir(out):
+        if re.fullmatch(r"(%s)(-\d+)?\.png" % "|".join(SIZES), old):
+            os.remove(os.path.join(out, old))
+    lines, jobs = [], []
+    with concurrent.futures.ThreadPoolExecutor(3) as pool:
+        for (name, (w, h)), size in zip(SIZES.items(), pool.map(measure, SIZES.values())):
+            if size and size[0] > w:
+                lines.append(f"FIX   {name}: the page is {size[0]}px wide in a {w}px window, so it scrolls sideways")
+            if size and name == "desktop":
+                words = f"the page shows {size[2]} words"
+                lines.append(f"LOOK  {words}, over {MAX_WORDS}: cut what the reader can do without" if size[2] > MAX_WORDS else f"ok    {words}")
+            tall = min(size[1], 8000) if full and size else h
+            if name == "phone" and tall > h:
+                jobs += [(f"{name}-{n + 1}", w, min(h, tall - top), tall, top) for n, top in enumerate(range(0, tall, h))]
+            else:
+                jobs.append((name, w, tall, tall, 0))
+        lines += pool.map(shoot, jobs)
+    print("\n".join(lines))
+    sys.exit(1 if any(line.startswith("FIX") for line in lines) else 0)
 
 
 if __name__ == "__main__":
