@@ -1,7 +1,7 @@
 <p align="center">
-  <a href="media/demo-launch.mp4"><img src="media/demo-launch.gif" alt="Launch video: an inbox of identical grey pitches, then one that opens into a bright page for a pickle company, where typing a dish returns the right pickle and a first email" width="800"></a>
+  <a href="https://cole-brashear.github.io/demo-skill/media/demo-launch.mp4"><img src="media/demo-launch.gif" alt="Launch video: an inbox of identical grey pitches, then one that opens into a bright page for a pickle company, where typing a dish returns the right pickle and a first email" width="800"></a>
   <br>
-  <a href="media/demo-launch.mp4">Watch with sound</a> · <a href="https://cole-brashear.github.io/demo-skill/example/">Try the page from the video</a>
+  <a href="https://cole-brashear.github.io/demo-skill/media/demo-launch.mp4">Watch with sound</a> · <a href="https://cole-brashear.github.io/demo-skill/example/">Try the page from the video</a>
 </p>
 
 # Demo
