@@ -25,8 +25,8 @@ Under 100 words, in the user's voice:
 > Hi Priya, I just applied for the operations role. I saw you're hiring three people to handle supplier quotes, so I built a small tool that ranks quotes and drafts the first reply: [link]. It runs on made-up data. Would love to talk for 15 minutes.
 
 - Use only an email address the person or company published, or that a verifier confirmed. Never guess one from a pattern.
-- Skip the days around a major holiday. Send it the first normal workweek after.
-- For a job, send it after applying and within about two days.
+- For a job, send it within about two days of applying. If that's passed, send it as your follow-up.
+- A major holiday always wins: wait for the first normal workweek after it.
 - One follow-up after a week. Then let it go.
 - Don't say how fast it was built, and don't apologize for being junior or outside the industry.
 

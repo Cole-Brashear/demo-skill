@@ -46,3 +46,4 @@ a{color:inherit;font-weight:800}
  .field button{padding:0 22px}.why-this,.close{padding:76px 20px}
 }
 @media(prefers-reduced-motion:reduce){.pop .jar{animation:none}}
+.answer.old{opacity:.4}

@@ -40,15 +40,17 @@ function render(raw) {
   $('body').textContent = `Hi! I saw the ${said} on your menu. Our ${p.name} ${p.line}. Can I drop off a free jar this week?`;
   $('jar').innerHTML = jar(p);
   $('copy').textContent = 'Copy the email';
+  $('answer').classList.remove('old');
   return true;
 }
 
 function answer(dish) {
   if (!render(dish)) return;
   $('answer').classList.remove('pop'); void $('answer').offsetWidth; $('answer').classList.add('pop');
-  if (innerWidth <= 1000) $('answer').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+  if (innerWidth <= 1000) $('answer').scrollIntoView({ block: 'start' });
 }
 
+$('dish').addEventListener('input', () => $('answer').classList.add('old'));
 $('form').addEventListener('submit', e => { e.preventDefault(); answer($('dish').value); });
 document.querySelectorAll('.tries button').forEach(b => b.addEventListener('click', () => { $('dish').value = b.textContent; answer(b.textContent); }));
 $('copy').addEventListener('click', async () => {
