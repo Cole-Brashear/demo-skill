@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://cole-brashear.github.io/demo-skill/media/demo-launch.mp4"><img src="media/demo-launch.gif" alt="Launch video: an inbox of identical grey pitches, then one that opens into a bright page for a pickle company, where typing a dish returns the right pickle and a first email" width="800"></a>
+  <a href="https://cole-brashear.github.io/demo-skill/media/demo-launch.mp4"><img src="media/demo-launch.gif" alt="Launch video: someone types /demo and a company name in a chat, Claude pulls in its job posts and reviews, and a bright working page for a pickle company comes out" width="800"></a>
   <br>
   <a href="https://cole-brashear.github.io/demo-skill/media/demo-launch.mp4">Watch with sound</a> · <a href="https://cole-brashear.github.io/demo-skill/example/">Try the page from the video</a>
 </p>
